@@ -176,16 +176,23 @@
   }
 
   /* ---------- Гифки ---------- */
-  function heroArt(stepKey, small = false) {
-    const name = C.gifs?.[stepKey];
-    if (!name) return "";
-    const fallback = C.gifFallback?.[stepKey] || "🐱";
-    return `
-      <div class="hero-art ${small ? "sm" : ""}" data-gif="${esc(name)}" data-fallback="${esc(fallback)}" title="Потрогай меня">
-        <div class="gif-skeleton"></div>
-        <div class="gif-stage"></div>
-      </div>`;
-  }
+function heroArt(stepKey, small = false) {
+  const sz = small ? 64 : 86;
+  const svgHeart = `<svg width="${sz}" height="${sz * 0.94}" viewBox="0 0 120 112"><defs><radialGradient id="g3d" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="#FFC9E0"/><stop offset=".35" stop-color="#EC4899"/><stop offset="1" stop-color="#9D174D"/></radialGradient><linearGradient id="h3d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="M60 106C20 76 6 52 6 34 6 17 19 6 34 6c12 0 22 7 26 17C64 13 74 6 86 6c15 0 28 11 28 28 0 18-14 42-54 72z" fill="url(#g3d)"/><ellipse cx="36" cy="28" rx="18" ry="10" fill="url(#h3d)" transform="rotate(-32 36 28)"/><ellipse cx="90" cy="24" rx="6" ry="3.5" fill="#fff" opacity=".6" transform="rotate(30 90 24)"/></svg>`;
+  const icons = {
+    opening: svgHeart,
+    invitation: svgHeart,
+    celebration: svgHeart,
+    schedule: `<span class="mascot">🗓️</span>`,
+    plan: `<span class="mascot">🥂</span>`,
+    notes: `<span class="mascot">✨</span>`,
+    summary: svgHeart
+  };
+  return `
+    <div class="hero-art ${small ? "sm" : ""}" title="Потрогай меня">
+      <div class="gif-stage">${icons[stepKey] || svgHeart}</div>
+    </div>`;
+}
 
   function hydrateGifs() {
     $$(".hero-art", screen).forEach(box => {
