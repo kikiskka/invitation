@@ -8,15 +8,16 @@ window.INVITE_CONFIG = {
     username: "kikiskka"
   },
   gifBase: "gifs/",
-  gifs: {
-    opening: "hi.gif",           // стартовый экран
-    invitation: "lovely.gif",    // вопрос «Проведём время вместе?»
-    celebration: "verylovely.gif", // «Ура!»
-    schedule: "think.gif",        // дата и время
-    plan: "blood.gif",            // что будем делать
-    notes: "wallet.gif",          // детали
-    summary: "kaif.gif"          // итоговый план
+   gifs: {
+    opening: "1.webm",       // стартовый экран
+    invitation: "2.webm",    // вопрос «Проведём время вместе?»
+    celebration: "3.webm",   // «Ура!»
+    schedule: "4.webm",      // дата и время
+    plan: "5.webm",          // что будем делать
+    notes: "6.webm",         // детали
+    summary: "7.webm"        // итоговый план
   },
+
   gifFallback: {
     opening: "🐱",
     invitation: "🥺",

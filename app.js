@@ -176,51 +176,21 @@
   }
 
   /* ---------- Гифки ---------- */
-function heroArt(stepKey, small = false) {
-  const sz = small ? 64 : 86;
-  const svgHeart = `<svg width="${sz}" height="${sz * 0.94}" viewBox="0 0 120 112"><defs><radialGradient id="g3d" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="#FFC9E0"/><stop offset=".35" stop-color="#EC4899"/><stop offset="1" stop-color="#9D174D"/></radialGradient><linearGradient id="h3d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="M60 106C20 76 6 52 6 34 6 17 19 6 34 6c12 0 22 7 26 17C64 13 74 6 86 6c15 0 28 11 28 28 0 18-14 42-54 72z" fill="url(#g3d)"/><ellipse cx="36" cy="28" rx="18" ry="10" fill="url(#h3d)" transform="rotate(-32 36 28)"/><ellipse cx="90" cy="24" rx="6" ry="3.5" fill="#fff" opacity=".6" transform="rotate(30 90 24)"/></svg>`;
-  const icons = {
-    opening: svgHeart,
-    invitation: svgHeart,
-    celebration: svgHeart,
-    schedule: `<span class="mascot">🗓️</span>`,
-    plan: `<span class="mascot">🥂</span>`,
-    notes: `<span class="mascot">✨</span>`,
-    summary: svgHeart
-  };
-  return `
-    <div class="hero-art ${small ? "sm" : ""}" title="Потрогай меня">
-      <div class="gif-stage">${icons[stepKey] || svgHeart}</div>
-    </div>`;
-}
-
-  function hydrateGifs() {
-    $$(".hero-art", screen).forEach(box => {
-      const name = box.dataset.gif;
-      const stage = $(".gif-stage", box);
-      const base = C.gifBase ?? "gifs/";
-      const sources = Array.from(new Set([base + name, name]));
-
-      const tryNext = i => {
-        if (i >= sources.length) {
-          stage.innerHTML = `<span class="mascot" aria-hidden="true">${esc(box.dataset.fallback)}</span>`;
-          requestAnimationFrame(() => box.classList.add("ready"));
-          return;
-        }
-        const img = new Image();
-        img.className = "custom-gif";
-        img.alt = "";
-        img.decoding = "async";
-        img.onload = () => {
-          stage.replaceChildren(img);
-          requestAnimationFrame(() => box.classList.add("ready"));
-        };
-        img.onerror = () => tryNext(i + 1);
-        img.src = sources[i];
-      };
-      tryNext(0);
-    });
+    function heroArt(stepKey, small = false) {
+    const name = C.gifs?.[stepKey];
+    const sz = small ? 68 : 92;
+    const svgHeart = `<svg width="${sz}" height="${sz * 0.94}" viewBox="0 0 120 112"><defs><radialGradient id="g3d" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="#FFC9E0"/><stop offset=".35" stop-color="#EC4899"/><stop offset="1" stop-color="#9D174D"/></radialGradient><linearGradient id="h3d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="M60 106C20 76 6 52 6 34 6 17 19 6 34 6c12 0 22 7 26 17C64 13 74 6 86 6c15 0 28 11 28 28 0 18-14 42-54 72z" fill="url(#g3d)"/><ellipse cx="36" cy="28" rx="18" ry="10" fill="url(#h3d)" transform="rotate(-32 36 28)"/><ellipse cx="90" cy="24" rx="6" ry="3.5" fill="#fff" opacity=".6" transform="rotate(30 90 24)"/></svg>`;
+    if (name) {
+      const src = (C.gifBase ?? "gifs/") + name;
+      const isVid = /\.(mp4|webm)(\?.*)?$/i.test(name);
+      const media = isVid
+        ? `<video class="custom-gif" src="${esc(src)}" autoplay loop muted playsinline disablePictureInPicture></video>`
+        : `<img class="custom-gif" src="${esc(src)}" alt="" onerror="this.parentElement.innerHTML='${svgHeart.replace(/'/g, "\\'")}'">`;
+      return `<div class="hero-art ${small ? "sm" : ""}" title="Потрогай меня"><div class="gif-stage">${media}</div></div>`;
+    }
+    return `<div class="hero-art ${small ? "sm" : ""}" title="Потрогай меня"><div class="gif-stage">${svgHeart}</div></div>`;
   }
+
 
   /* ---------- Кнопки ---------- */
   function button(text, action, cls = "primary-btn", attrs = "") {
