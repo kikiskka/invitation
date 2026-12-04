@@ -175,6 +175,7 @@
     if (time) state.time = time.value;
   }
 
+
   /* ---------- Гифки ---------- */
     function heroArt(stepKey, small = false) {
     const name = C.gifs?.[stepKey];
@@ -190,6 +191,8 @@
     }
     return `<div class="hero-art ${small ? "sm" : ""}" title="Потрогай меня"><div class="gif-stage">${svgHeart}</div></div>`;
   }
+function hydrateGifs() {}
+
 
 
   /* ---------- Кнопки ---------- */
